@@ -1,0 +1,16 @@
+{
+  // opencode-lark 桥接器配置（放在启动时的工作目录下，即 BASE 目录）
+  // ⚠️ 一旦存在本文件，schema 严格要求 feishu 块——只写 defaultAgent 会启动失败：
+  //    ZodError path:["feishu"] Required
+  "feishu": {
+    "appId": "${FEISHU_APP_ID}",
+    "appSecret": "${FEISHU_APP_SECRET}",
+    "webhookPort": 3001
+  },
+  "defaultAgent": "lark",
+  "dataDir": "./data",
+  "progress": {
+    "debounceMs": 500,
+    "maxDebounceMs": 3000
+  }
+}

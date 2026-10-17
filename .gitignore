@@ -1,0 +1,28 @@
+# 凭证与隐私 —— 绝不入库
+credentials/
+*.env
+!config-examples/feishu.env.example
+feishu.env
+auth.json
+
+# 运行数据（含聊天元数据，绝不上传）
+data/
+*.log
+logs/
+*.db
+*.db-*
+
+# 本地产物 / 临时
+*.out
+.tmp/
+tmp/
+attachments/
+cards/
+__pycache__/
+*.orig
+*.orig-*
+*.bak
+*.bak*
+
+# 系统
+.DS_Store

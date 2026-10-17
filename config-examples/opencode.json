@@ -1,0 +1,40 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/space-bunny-free",
+  "provider": {
+    "my-llm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "My LLM",
+      "options": {
+        "baseURL": "https://api.example.com/v1",
+        "apiKey": "{env:MY_LLM_API_KEY}"
+      },
+      "models": {
+        "model-id-from-provider": { "name": "My Model" }
+      }
+    }
+  },
+  "permission": {
+    "read": "allow",
+    "edit": "ask",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "bash": "ask",
+    "task": "allow",
+    "external_directory": "ask",
+    "todowrite": "allow",
+    "question": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "skill": "allow"
+  },
+  "agent": {
+    "lark": {
+      "description": "Feishu bridge agent",
+      "permission": {
+        "bash": "allow"
+      }
+    }
+  }
+}
