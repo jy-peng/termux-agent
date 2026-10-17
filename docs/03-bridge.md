@@ -125,7 +125,7 @@ cp config-examples/opencode-lark.jsonc ~/agent-bridge/opencode-lark.jsonc
 
 ```bash
 cd ~/agent-bridge
-bash /path/to/termux-feishu-agent/scripts/start-bridge.sh
+bash /path/to/termux-agent/scripts/start-bridge.sh
 ```
 
 脚本会（全部幂等，可反复跑）：

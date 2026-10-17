@@ -9,7 +9,7 @@
 # ============================================================================
 set -u
 
-REPO="$HOME/termux-feishu-agent"        # ← 本仓库位置
+REPO="$HOME/termux-agent"        # ← 本仓库位置
 BASE="$HOME/agent-bridge"               # ← 桥接器工作目录
 
 PREFIX=/data/data/com.termux/files/usr

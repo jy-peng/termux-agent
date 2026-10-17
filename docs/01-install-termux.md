@@ -83,7 +83,7 @@ GitHub 直连超时时先配好代理。下载 `opencode-linux-arm64-musl` 的 r
 ## 4. 打 seccomp 补丁（必做）
 
 ```bash
-cd /path/to/termux-feishu-agent
+cd /path/to/termux-agent
 python3 scripts/patch/apply_seccomp_patches.py ~/.opencode
 ```
 

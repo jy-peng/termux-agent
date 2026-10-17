@@ -1,4 +1,4 @@
-# termux-feishu-agent 📱🤖
+# termux-agent 📱🤖
 
 把一台闲置的 Android 手机，变成一个**用飞书（Lark）远程遥控的 AI Agent**——
 不用 root、不用服务器、不用电脑，AI 就跑在手机上，能读写手机文件、执行命令、回传文件。
@@ -68,7 +68,7 @@ opencode server（127.0.0.1:4096）
 ## 仓库结构
 
 ```
-termux-feishu-agent/
+termux-agent/
 ├── README.md                 ← 你在这里
 ├── docs/
 │   ├── 01-install-termux.md  # 软件安装 + opencode seccomp 补丁（最关键一步）
