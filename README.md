@@ -48,6 +48,23 @@
 三个组件全部运行在手机本地，飞书侧只需一个自建应用做消息通道。
 **桥接器不直连模型**——它只是 opencode server 的一个"飞书前端"。
 
+## 🤖 推荐路线：让 AI 替你装
+
+不想敲几十条命令？只要电脑上装了任意 AI 编码 agent（Claude Code / Cursor / opencode…）：
+
+1. **手机**（Termux 里 3 条命令）：开 SSH
+2. **电脑**：把一段话 + 本仓库链接发给你的 AI agent
+3. AI 通过 SSH 接管手机，自动完成：装环境 → 打 seccomp 补丁 → 装桥接器 → 配自启 → 启动 → 引导你在飞书后台收尾
+
+```text
+请阅读 https://raw.githubusercontent.com/jy-peng/termux-agent/main/AGENT_INSTALL.md，
+严格按它操作，把 termux-agent 装到我的手机上。
+我的手机 SSH: ssh -p 8022 u0_aXXX@手机IP
+```
+
+完整说明与安全边界 → [docs/07 · AI Agent 代装指南](docs/07-agent-assisted-setup.md)，
+作业书本体 → [AGENT_INSTALL.md](AGENT_INSTALL.md)。
+
 ## 🚀 快速开始
 
 | 步骤 | 内容 | 教程 |
@@ -94,17 +111,35 @@ python3 scripts/patch/apply_seccomp_patches.py ~/.opencode
 
 ```
 termux-agent/
-├── docs/                  ← 6 篇分步教程（从零到跑通）
+├── AGENT_INSTALL.md        ← 给 AI agent 的代装作业书（配合 docs/07）
+├── docs/
+│   ├── 01-install-termux.md  # 软件安装 + opencode seccomp 补丁（最关键一步）
+│   ├── 02-feishu-app.md      # 飞书开放平台建应用（两处订阅，别只配一处）
+│   ├── 03-bridge.md          # 桥接器安装配置 + 模型 + 跑通验收
+│   ├── 04-autostart.md       # 开机自启 + 看门狗 + 厂商冻结
+│   ├── 05-patches.md         # 可选增强补丁（含安全警告）
+│   ├── 06-troubleshooting.md # 故障排查手册
+│   └── 07-agent-assisted-setup.md # 零命令行：AI 代装路线
 ├── scripts/
-│   ├── start-bridge.sh    ← 幂等启动整条链路
-│   ├── restart-bridge.sh  ← 干净重启（改配置后用）
-│   ├── watchdog.sh        ← 一次性体检：缺什么拉什么
-│   ├── watchdog-loop.sh   ← 常驻看门狗（flock 单例）
-│   ├── boot-start-all.sh  ← 放进 ~/.termux/boot/ 的自启脚本
-│   ├── doctor.sh          ← 一键体检
-│   ├── opencode-shim.sh   ← opencode 启动壳
-│   └── patch/             ← 桥接器增强补丁 + seccomp 补丁（幂等可重放）
-└── config-examples/       ← 脱敏配置模板（凭证走环境变量，绝不入库）
+│   ├── bootstrap.sh         ← 一键装机（幂等，AI 代装的核心）
+│   ├── start-bridge.sh      # 幂等启动（server + 桥接器）
+│   ├── restart-bridge.sh    # 干净重启（改配置后用）
+│   ├── watchdog.sh          # 一次性体检：缺什么拉什么
+│   ├── watchdog-loop.sh     # 常驻看门狗（flock 单例）
+│   ├── boot-start-all.sh    # 放进 ~/.termux/boot/ 的开机自启脚本
+│   ├── doctor.sh            # 一键体检
+│   ├── opencode-shim.sh     # opencode 启动壳
+│   └── patch/
+│       ├── apply_seccomp_patches.py   # opencode 1.19.0 三层 seccomp 补丁
+│       ├── patch_close_range.py       # 通用版 close_range 调用点补丁
+│       ├── apply-dedup-window.py      # 飞书消息重投去重（强烈建议）
+│       ├── apply-trim-command.py      # 斜杠命令前导空白修复（强烈建议）
+│       ├── apply-upload-dirs.py       # 回传文件目录白名单可配置
+│       └── apply-run-command.py       # /run 斜杠命令（安全敏感，默认不打）
+└── config-examples/
+    ├── opencode.json         # opencode server 配置示例（V1 权限语法）
+    ├── opencode-lark.jsonc   # 桥接器配置示例
+    └── feishu.env.example    # 凭证模板（真实凭证绝不入库）
 ```
 
 ## 🔐 安全须知
