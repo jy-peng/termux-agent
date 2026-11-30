@@ -41,6 +41,8 @@ tail -30 ~/agent-bridge/oc-serve.log   # server 日志
 | 打字"同意"没反应，按钮可以 | 审批只认按钮（once/always/reject），不认文字 | 设计如此 |
 | 发 `/model` 没反应，AI 当聊天回嘴 | 命令分发没匹配上（前导空白）或命令不存在 | 打 [trim 补丁](05-patches.md#补丁-2斜杠命令前导空白强烈建议-) |
 | 一条消息回了两三遍 | 飞书长连接重投 + 60s 去重窗口太短 | 打 [dedup 补丁](05-patches.md#补丁-1消息去重窗口强烈建议-) |
+| 发消息**彻底没反应**，日志里有 `Free usage limit reached` / `not available in your country` | 模型（尤其 opencode 内置免费网关）用量到限/地区限制，错误只进 server 日志 | 换可用模型；`"disabled_providers": ["opencode"]` 下架免费网关；打 [模型报错提示补丁](05-patches.md) 至少以后能看见报错 |
+| `/models` 里显示正常的模型一用就挂 | 探针是单次抽样，限流是动态的；单发 `hi` 挤得过限流窗口 | 以切换前活探针+实际使用为准，别信列表静态标注 |
 | 插话后收到两张卡片 | 排队机制，不是 bug（插话≠打断） | 想打断发 `/abort` |
 | 文件回不来 | 路径在代码块里 / 不在白名单 / 扩展名不符 / >20MB | [05](05-patches.md#补丁-3回传文件目录白名单) + AGENTS.md 写明"裸路径" |
 | agent 说"无法访问任何文件" | OPENCODE_CWD 没设，或资料不在 cwd 里 | 设 `OPENCODE_CWD=$HOME` + 写 AGENTS.md 资料地图 |

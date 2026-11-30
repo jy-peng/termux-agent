@@ -42,7 +42,7 @@
  opencode server（127.0.0.1:4096）
     │
     ▼
- 大模型（opencode 免费网关 / 任意 OpenAI 兼容 API）
+ 大模型（任意 OpenAI 兼容 API / opencode 免费网关⚠️已不可靠）
 ```
 
 三个组件全部运行在手机本地，飞书侧只需一个自建应用做消息通道。
@@ -135,6 +135,7 @@ termux-agent/
 │       ├── apply-dedup-window.py      # 飞书消息重投去重（强烈建议）
 │       ├── apply-trim-command.py      # 斜杠命令前导空白修复（强烈建议）
 │       ├── apply-upload-dirs.py       # 回传文件目录白名单可配置
+│       ├── apply-stream-error-notify.py # 模型调用失败回飞书提示（不再静默）
 │       └── apply-run-command.py       # /run 斜杠命令（安全敏感，默认不打）
 └── config-examples/
     ├── opencode.json         # opencode server 配置示例（V1 权限语法）

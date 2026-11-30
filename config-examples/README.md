@@ -4,7 +4,7 @@
 
 | 文件 | 放哪 | 说明 |
 |---|---|---|
-| `opencode.json` | `~/.config/opencode/opencode.json` | 严格 JSON（无注释）。默认模型给了 opencode 免费网关示例；`provider.my-llm` 是自定义 OpenAI 兼容 provider 模板，用不上就整段删掉。`{env:MY_LLM_API_KEY}` 表示从环境变量注入密钥 |
+| `opencode.json` | `~/.config/opencode/opencode.json` | 严格 JSON（无注释）。默认模型指向 `provider.my-llm` 模板（填好自己的 API 就能用）；`disabled_providers: ["opencode"]` 把内置免费网关下架——**2026-11 实测免费模型已不可靠**（用量到限/地区限制，且失败时静默无回复），要试自行删掉这行。`{env:MY_LLM_API_KEY}` 表示从环境变量注入密钥 |
 | `opencode-lark.jsonc` | 桥接器工作目录（BASE，默认 `~/agent-bridge/`） | JSONC（可带注释）。⚠️ 文件一旦存在，schema 严格要求 `feishu` 块 |
 | `feishu.env.example` | `~/.config/agent-bridge/credentials/feishu.env` | 复制后填入真实 App ID/Secret，`chmod 600` |
 

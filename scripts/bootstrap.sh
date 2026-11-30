@@ -133,11 +133,11 @@ chmod 600 "$CRED" 2>/dev/null
 # 配置文件（存在不覆盖）
 [ -f "$BASE/opencode-lark.jsonc" ] || cp "$REPO_DIR/config-examples/opencode-lark.jsonc" "$BASE/"
 [ -f "$HOME/.config/opencode/opencode.json" ] || { mkdir -p "$HOME/.config/opencode"; cp "$REPO_DIR/config-examples/opencode.json" "$HOME/.config/opencode/opencode.json"; }
-ok "配置就位（模型默认 opencode 免费网关，要换看 config-examples/README.md）"
+ok "配置就位（默认模型指向 my-llm 模板，填好 API key 即用；免费网关已下架，原因见 config-examples/README.md）"
 
 # ── 6) 推荐补丁 ──────────────────────────────────────────────────────────
-say "6/9 打推荐补丁（去重/trim/上传白名单）"
-for p in apply-dedup-window apply-trim-command apply-upload-dirs; do
+say "6/9 打推荐补丁（去重/trim/上传白名单/模型报错提示）"
+for p in apply-dedup-window apply-trim-command apply-upload-dirs apply-stream-error-notify; do
   python3 "$REPO_DIR/scripts/patch/$p.py" || warn "$p 补丁失败（不阻塞安装，见 docs/05）"
 done
 if [ "$WITH_RUN" = 1 ]; then

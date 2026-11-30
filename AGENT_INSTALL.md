@@ -20,7 +20,7 @@
 |---|---|---|
 | 飞书 `App ID`（`cli_` 开头）+ `App Secret` | ✅ | 用户已在飞书开放平台建好应用（没建→让用户按仓库 docs/02 操作，约 15 分钟） |
 | 手机 SSH：`<user>@<ip>` | ✅ | 阶段 1 拿到 |
-| 自定义模型 API（baseURL/key/模型名） | 可选 | 不给则用 opencode 内置免费网关 |
+| 自定义模型 API（baseURL/key/模型名） | **强烈建议提供** | 不给则用 opencode 内置免费网关，但 2026-11 起免费模型普遍不可用（用量到限/地区限制，失败还静默），装完可能一句话都回不出 |
 | 是否要 `/run` 补丁 | 默认**否** | ⚠️ 安全敏感，除非用户明确要求并知晓风险，否则不打 |
 
 ## 阶段 1 · 打通 SSH（需要用户配合 3 条命令）
@@ -86,6 +86,7 @@ ssh -p 8022 <user>@<ip> 'cd ~/termux-agent
   python3 scripts/patch/apply-dedup-window.py
   python3 scripts/patch/apply-trim-command.py
   python3 scripts/patch/apply-upload-dirs.py
+  python3 scripts/patch/apply-stream-error-notify.py
   bash scripts/restart-bridge.sh'
 ```
 

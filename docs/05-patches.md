@@ -74,6 +74,18 @@ python3 scripts/patch/apply-run-command.py   # 自愿承担风险再打
 **必须知道的风险**：**任何能给这个 bot 发消息的人（群成员、私聊者）都能在你手机上
 执行任意命令。** 群聊使用 / bot 对外开放时，**不要打这个补丁**。
 
+## 补丁 5：模型调用失败飞书提示（默认打）
+
+背景：模型用量到限/地区限制时，opencode 只在 server 日志记 stream error，飞书端**彻底静默**
+（有时返回空流连错误都没有）。这个补丁让 `session.error` 事件进桥接器：本轮无正文时
+回一条「⚠️ 本轮模型调用失败：具体原因」。
+
+```bash
+python3 scripts/patch/apply-stream-error-notify.py   # 幂等
+```
+
+2026-11-29 加：本机踩过免费模型「列表还在、一调就死、死也不吭声」，根因就是它。
+
 ## 重放清单（npm 升级后）
 
 ```bash
@@ -90,6 +102,7 @@ grep -q "LARK_DEDUP_TTL_MS"        "$SRC/index.ts"                    && echo �
 grep -q 'trim().startsWith("/")'   "$SRC/handler/message-handler.ts"  && echo ✓ trim
 grep -q "LARK_EXTRA_UPLOAD_DIRS"   "$SRC/handler/outbound-media.ts"   && echo ✓ 上传白名单
 grep -q "handleRun"                "$SRC/handler/command-handler.ts"  && echo ✓ /run
+grep -q "stream-error-notify"      "$SRC/streaming/event-processor.ts" && echo ✓ 模型报错提示
 ```
 
 ## 打补丁的通用方法论（想自己加功能时）

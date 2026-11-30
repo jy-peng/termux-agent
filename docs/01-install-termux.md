@@ -163,8 +163,10 @@ done
 
 三种给法（任选，详见 [03-bridge.md](03-bridge.md#模型配置)）：
 
-1. **opencode 内置免费网关**（零配置起步）：`"model": "opencode/<模型名>"`，
-   可用列表启动后从 `curl -s http://127.0.0.1:4096/config/providers` 看；
+1. **opencode 内置免费网关**：`"model": "opencode/<模型名>"`，可用列表启动后从
+   `curl -s http://127.0.0.1:4096/config/providers` 看。⚠️ **2026-11 起免费模型普遍
+   用量到限/地区限制，且失败时静默无回复**（详见 [03](03-bridge.md#模型配置)）——
+   只当备选，别当起步默认；示例配置已默认下架；
 2. **`opencode auth login`**：交互式登录任意官方支持 provider；
 3. **自定义 OpenAI 兼容 provider**：任何 `baseURL + apiKey` 都能接
    （示例见 [config-examples/opencode.json](../config-examples/opencode.json)）。

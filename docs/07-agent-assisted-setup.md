@@ -37,7 +37,7 @@ ssh -p 8022 u0_aXXX@手机IP 'echo ok'   # 输出 ok 就通了
 严格按它操作，把 termux-agent 装到我的手机上。
 我的手机 SSH: ssh -p 8022 u0_aXXX@手机IP
 飞书 App ID: cli_xxxx（Secret 我私发给你，别回显）
-模型用默认免费网关即可。装完告诉我怎么验收。
+模型别用默认免费网关（2026-11 起已不可靠，失败还静默），给我一个 OpenAI 兼容的 baseURL/key/模型名。装完告诉我怎么验收。
 ```
 
 之后 AI 会按作业书执行 6 个阶段：收集信息 → 打通 SSH → 一键装机 →

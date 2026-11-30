@@ -46,8 +46,12 @@ cp config-examples/opencode.json ~/.config/opencode/opencode.json
 ### 模型
 
 ```jsonc
-"model": "opencode/space-bunny-free"   // opencode 内置免费网关，零配置起步
+"model": "my-llm/model-id-from-provider"   // 指向下面自定义 provider 的模板
 ```
+
+⚠️ 以前默认给 `opencode/space-bunny-free`（内置免费网关，零配置起步）。**2026-11 起别再用它起步**：
+免费模型普遍用量到限或地区限制，而且失败时**静默无回复**（错误只进 server 日志，飞书端毫无提示）。
+示例配置已用 `disabled_providers: ["opencode"]` 把整条免费网关下架，想试自行删掉。
 
 换成自己的 provider（任何 OpenAI 兼容服务都行）：
 
