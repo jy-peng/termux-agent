@@ -48,6 +48,46 @@
 三个组件全部运行在手机本地，飞书侧只需一个自建应用做消息通道。
 **桥接器不直连模型**——它只是 opencode server 的一个"飞书前端"。
 
+### 完整架构：记忆、沉淀、自愈与待办（进阶）
+
+上面是跑通所需的最小链路。实际在用的版本在这之上继续扩展，成了一套常驻的个人 Agent——
+有长期记忆、会自动总结经验、会主动提醒待办，并在手机上无人值守自愈。一句话概括：
+
+> 飞书是入口，opencode 是大脑，文件是记忆，看门狗是免疫系统，做梦是淋巴系统。
+
+```text
+飞书（手机 / 电脑聊天框）
+  │  飞书长连接 WebSocket（出站，无需公网 IP）
+  ▼
+入口  opencode-lark 桥接器 ── 消息去重 · 卡片渲染 · /model、/effort 等命令
+  │  HTTP + SSE
+  ▼
+大脑  opencode server ── 会话引擎 · 文件/命令工具 · 主 Agent / 只读 Agent / 子 Agent · 免费模型接入
+  │  每轮只带行为规则和技能清单，其余内容按需读取
+  ▼
+记忆（文件即记忆） 常驻规则 → 技能正文（懒加载）→ 事实与原文 → 检索索引（FTS5 + BM25）
+  ▲  写入：沉淀器（每轮对话后自动归类）     整理：做梦（定期整理，先快照，验收不过就回滚）
+
+秘书  待办账本 → 定时规则粗筛 → 模型判断是否打扰 → 飞书卡片提醒（每天 ≤5 条、夜间静默）
+免疫  看门狗 30s 巡检 · 定时守护 · 模型探针 + 熔断 · 每日备份 · 每天 08:30 日报
+```
+
+**哪些在本仓库里**：
+
+| 模块 | 状态 | 位置 |
+|---|:---:|---|
+| 一键装机、体检、安装与排障教程 | ✅ 已开源 | `scripts/bootstrap.sh`、`scripts/doctor.sh`、`docs/01–07` |
+| opencode 安装与 seccomp 二进制补丁 | ✅ 已开源 | `scripts/patch/` |
+| 飞书桥接器增强补丁（消息去重、模型报错提示等） | ✅ 已开源 | `scripts/patch/` |
+| 开机自启 + 看门狗 | ✅ 已开源 | `scripts/boot-start-all.sh`、`scripts/watchdog*.sh` |
+| 四层记忆 + 全文检索 | 📄 仅公开设计 | [docs/08](docs/08-architecture.md) |
+| 沉淀器 / 做梦（影子模式） | 📄 仅公开设计 | [docs/08](docs/08-architecture.md) |
+| 待办秘书（主动提醒） | 📄 仅公开设计 | [docs/08](docs/08-architecture.md) |
+| 模型探针 + 熔断、每日备份、日报 | 📄 仅公开设计 | [docs/08](docs/08-architecture.md) |
+
+各层的完整设计图与取舍（四层记忆、沉淀器、做梦、免疫层、故障恢复矩阵、待办秘书）
+见 [docs/08 · 系统架构全貌](docs/08-architecture.md)。
+
 ## 🤖 推荐路线：让 AI 替你装
 
 不想敲几十条命令？只要电脑上装了任意 AI 编码 agent（Claude Code / Cursor / opencode…）：
@@ -119,7 +159,8 @@ termux-agent/
 │   ├── 04-autostart.md       # 开机自启 + 看门狗 + 厂商冻结
 │   ├── 05-patches.md         # 可选增强补丁（含安全警告）
 │   ├── 06-troubleshooting.md # 故障排查手册
-│   └── 07-agent-assisted-setup.md # 零命令行：AI 代装路线
+│   ├── 07-agent-assisted-setup.md # 零命令行：AI 代装路线
+│   └── 08-architecture.md    # 完整系统架构：记忆 / 沉淀 / 做梦 / 自愈 / 待办（设计文档）
 ├── scripts/
 │   ├── bootstrap.sh         ← 一键装机（幂等，AI 代装的核心）
 │   ├── start-bridge.sh      # 幂等启动（server + 桥接器）
